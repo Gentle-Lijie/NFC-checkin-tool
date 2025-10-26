@@ -1,0 +1,233 @@
+BL51 BANKED LINKER/LOCATER V6.22                                                        12/07/2014  16:02:43  PAGE 1
+
+
+BL51 BANKED LINKER/LOCATER V6.22, INVOKED BY:
+D:\KEIL_V5\C51\BIN\BL51.EXE MAIN.obj, RC522.obj TO TEST522 RAMSIZE (256)
+
+
+MEMORY MODEL: LARGE
+
+
+INPUT MODULES INCLUDED:
+  MAIN.obj (MAIN)
+  RC522.obj (RC522)
+  D:\KEIL_V5\C51\LIB\C51L.LIB (?C_STARTUP)
+  D:\KEIL_V5\C51\LIB\C51L.LIB (?C?CLDPTR)
+  D:\KEIL_V5\C51\LIB\C51L.LIB (?C?CLDOPTR)
+  D:\KEIL_V5\C51\LIB\C51L.LIB (?C?CSTPTR)
+  D:\KEIL_V5\C51\LIB\C51L.LIB (?C?CSTOPTR)
+  D:\KEIL_V5\C51\LIB\C51L.LIB (?C?ISTPTR)
+
+
+LINK MAP OF MODULE:  TEST522 (MAIN)
+
+
+            TYPE    BASE      LENGTH    RELOCATION   SEGMENT NAME
+            -----------------------------------------------------
+
+            * * * * * * *   D A T A   M E M O R Y   * * * * * * *
+            REG     0000H     0008H     ABSOLUTE     "REG BANK 0"
+            DATA    0008H     0006H     UNIT         ?DT?MAIN
+            DATA    000EH     0003H     UNIT         _DATA_GROUP_
+            IDATA   0011H     0001H     UNIT         _IDATA_GROUP_
+                    0012H     000EH                  *** GAP ***
+            BIT     0020H.0   0000H.1   UNIT         _BIT_GROUP_
+                    0020H.1   0000H.7                *** GAP ***
+            IDATA   0021H     0001H     UNIT         ?STACK
+
+            * * * * * * *  X D A T A   M E M O R Y  * * * * * * *
+            XDATA   0000H     0048H     UNIT         _XDATA_GROUP_
+            XDATA   0048H     0017H     UNIT         ?XD?_PCDWRITE?RC522
+            XDATA   005FH     0015H     UNIT         ?XD?PCDHALT?RC522
+
+            * * * * * * *   C O D E   M E M O R Y   * * * * * * *
+            CODE    0000H     0003H     ABSOLUTE     
+            CODE    0003H     021DH     UNIT         ?PR?_PCDCOMMF522?RC522
+            CODE    0220H     00BDH     UNIT         ?PR?_PCDANTICOLL?RC522
+            CODE    02DDH     00B0H     UNIT         ?PR?_PCDSELECT?RC522
+            CODE    038DH     00A6H     UNIT         ?PR?_PCDAUTHSTATE?RC522
+            CODE    0433H     00A4H     UNIT         ?PR?_PCDWRITE?RC522
+            CODE    04D7H     00A3H     UNIT         ?PR?_CALULATECRC?RC522
+            CODE    057AH     0099H     UNIT         ?C?LIB_CODE
+            CODE    0613H     0090H     UNIT         ?PR?_PCDREQUEST?RC522
+            CODE    06A3H     0090H     UNIT         ?PR?_PCDREAD?RC522
+            CODE    0733H     006CH     UNIT         ?PR?MAIN?MAIN
+            CODE    079FH     0056H     UNIT         ?PR?_I2CRDSTR?RC522
+            CODE    07F5H     0053H     UNIT         ?PR?_I2CSENDBYTE?RC522
+            CODE    0848H     0052H     UNIT         ?PR?PCDHALT?RC522
+            CODE    089AH     004BH     UNIT         ?PR?_M500PCDCONFIGISOTYPE?RC522
+            CODE    08E5H     0045H     UNIT         ?PR?I2CREADBYTE?RC522
+            CODE    092AH     003EH     UNIT         ?PR?PCDRESET?RC522
+            CODE    0968H     003AH     UNIT         ?PR?_I2CWRSTR?RC522
+BL51 BANKED LINKER/LOCATER V6.22                                                      12/07/2014  16:02:43  PAGE 2
+
+
+            CODE    09A2H     0039H     UNIT         ?PR?INITIALIZESYSTEM?MAIN
+            CODE    09DBH     0029H     UNIT         ?PR?I2CSTART?RC522
+            CODE    0A04H     0023H     UNIT         ?PR?_CLEARBITMASK?RC522
+            CODE    0A27H     0020H     UNIT         ?PR?I2CSTOP?RC522
+            CODE    0A47H     0020H     UNIT         ?PR?_DELAY_10MS?RC522
+            CODE    0A67H     001DH     UNIT         ?PR?SENDACK?RC522
+            CODE    0A84H     001DH     UNIT         ?PR?_SETBITMASK?RC522
+            CODE    0AA1H     001CH     UNIT         ?PR?_WRITERAWRC?RC522
+            CODE    0ABDH     001CH     UNIT         ?PR?WAITCARDOFF?RC522
+            CODE    0AD9H     0016H     UNIT         ?PR?_READRAWRC?RC522
+            CODE    0AEFH     0012H     UNIT         ?PR?PCDANTENNAON?RC522
+            CODE    0B01H     000CH     UNIT         ?C_C51STARTUP
+            CODE    0B0DH     0007H     UNIT         ?PR?PCDANTENNAOFF?RC522
+            CODE    0B14H     0006H     UNIT         ?CO?MAIN
+
+
+
+OVERLAY MAP OF MODULE:   TEST522 (MAIN)
+
+
+SEGMENT                                    BIT_GROUP          DATA_GROUP          IDATA_GROUP         XDATA_GROUP
+  +--> CALLED SEGMENT                   START    LENGTH     START    LENGTH     START    LENGTH     START    LENGTH
+-------------------------------------------------------------------------------------------------------------------
+?C_C51STARTUP                           -----    -----      -----    -----      -----    -----      -----    -----
+  +--> ?PR?MAIN?MAIN
+
+?PR?MAIN?MAIN                           -----    -----      -----    -----      -----    -----      0000H    0011H
+  +--> ?PR?INITIALIZESYSTEM?MAIN
+  +--> ?PR?_PCDREQUEST?RC522
+  +--> ?PR?_PCDANTICOLL?RC522
+  +--> ?PR?_PCDSELECT?RC522
+  +--> ?CO?MAIN
+  +--> ?PR?_PCDAUTHSTATE?RC522
+  +--> ?PR?_PCDREAD?RC522
+  +--> ?PR?WAITCARDOFF?RC522
+
+?PR?INITIALIZESYSTEM?MAIN               -----    -----      -----    -----      -----    -----      -----    -----
+  +--> ?PR?_DELAY_10MS?RC522
+  +--> ?PR?PCDRESET?RC522
+  +--> ?PR?PCDANTENNAOFF?RC522
+  +--> ?PR?PCDANTENNAON?RC522
+
+?PR?PCDRESET?RC522                      -----    -----      -----    -----      -----    -----      -----    -----
+  +--> ?PR?_WRITERAWRC?RC522
+
+?PR?_WRITERAWRC?RC522                   -----    -----      -----    -----      -----    -----      0041H    0001H
+  +--> ?PR?_I2CWRSTR?RC522
+
+?PR?_I2CWRSTR?RC522                     -----    -----      000EH    0001H      -----    -----      0042H    0006H
+  +--> ?PR?I2CSTART?RC522
+  +--> ?PR?_I2CSENDBYTE?RC522
+  +--> ?PR?I2CSTOP?RC522
+
+?PR?_I2CSENDBYTE?RC522                  0020H.0  0000H.1    000FH    0001H      -----    -----      -----    -----
+
+?PR?PCDANTENNAOFF?RC522                 -----    -----      -----    -----      -----    -----      -----    -----
+  +--> ?PR?_CLEARBITMASK?RC522
+BL51 BANKED LINKER/LOCATER V6.22                                                      12/07/2014  16:02:43  PAGE 3
+
+
+
+?PR?_CLEARBITMASK?RC522                 -----    -----      -----    -----      -----    -----      003FH    0002H
+  +--> ?PR?_READRAWRC?RC522
+  +--> ?PR?_WRITERAWRC?RC522
+
+?PR?_READRAWRC?RC522                    -----    -----      000EH    0001H      -----    -----      -----    -----
+  +--> ?PR?_I2CRDSTR?RC522
+
+?PR?_I2CRDSTR?RC522                     -----    -----      -----    -----      0011H    0001H      0041H    0006H
+  +--> ?PR?I2CSTART?RC522
+  +--> ?PR?_I2CSENDBYTE?RC522
+  +--> ?PR?I2CSTOP?RC522
+  +--> ?PR?I2CREADBYTE?RC522
+  +--> ?PR?SENDACK?RC522
+
+?PR?I2CREADBYTE?RC522                   -----    -----      000FH    0002H      -----    -----      -----    -----
+
+?PR?SENDACK?RC522                       0020H.0  0000H.1    -----    -----      -----    -----      -----    -----
+
+?PR?PCDANTENNAON?RC522                  -----    -----      -----    -----      -----    -----      -----    -----
+  +--> ?PR?_READRAWRC?RC522
+  +--> ?PR?_SETBITMASK?RC522
+
+?PR?_SETBITMASK?RC522                   -----    -----      -----    -----      -----    -----      003FH    0002H
+  +--> ?PR?_READRAWRC?RC522
+  +--> ?PR?_WRITERAWRC?RC522
+
+?PR?_PCDREQUEST?RC522                   -----    -----      -----    -----      -----    -----      0013H    0018H
+  +--> ?PR?_CLEARBITMASK?RC522
+  +--> ?PR?_WRITERAWRC?RC522
+  +--> ?PR?_SETBITMASK?RC522
+  +--> ?PR?_PCDCOMMF522?RC522
+
+?PR?_PCDCOMMF522?RC522                  -----    -----      -----    -----      -----    -----      002EH    0011H
+  +--> ?PR?_WRITERAWRC?RC522
+  +--> ?PR?_CLEARBITMASK?RC522
+  +--> ?PR?_SETBITMASK?RC522
+  +--> ?PR?_READRAWRC?RC522
+
+?PR?_PCDANTICOLL?RC522                  -----    -----      -----    -----      -----    -----      0011H    0019H
+  +--> ?PR?_CLEARBITMASK?RC522
+  +--> ?PR?_WRITERAWRC?RC522
+  +--> ?PR?_PCDCOMMF522?RC522
+  +--> ?PR?_SETBITMASK?RC522
+
+?PR?_PCDSELECT?RC522                    -----    -----      -----    -----      -----    -----      0011H    0017H
+  +--> ?PR?_CALULATECRC?RC522
+  +--> ?PR?_CLEARBITMASK?RC522
+  +--> ?PR?_PCDCOMMF522?RC522
+
+?PR?_CALULATECRC?RC522                  -----    -----      -----    -----      -----    -----      0028H    0008H
+  +--> ?PR?_CLEARBITMASK?RC522
+  +--> ?PR?_WRITERAWRC?RC522
+  +--> ?PR?_SETBITMASK?RC522
+  +--> ?PR?_READRAWRC?RC522
+
+?PR?_PCDAUTHSTATE?RC522                 -----    -----      -----    -----      -----    -----      0011H    001DH
+BL51 BANKED LINKER/LOCATER V6.22                                                      12/07/2014  16:02:43  PAGE 4
+
+
+  +--> ?PR?_PCDCOMMF522?RC522
+  +--> ?PR?_READRAWRC?RC522
+
+?PR?_PCDREAD?RC522                      -----    -----      -----    -----      -----    -----      0011H    0017H
+  +--> ?PR?_CALULATECRC?RC522
+  +--> ?PR?_PCDCOMMF522?RC522
+
+?PR?WAITCARDOFF?RC522                   -----    -----      -----    -----      -----    -----      0011H    0002H
+  +--> ?PR?_PCDREQUEST?RC522
+  +--> ?PR?_DELAY_10MS?RC522
+
+
+
+SYMBOL TABLE OF MODULE:  TEST522 (MAIN)
+
+  VALUE           TYPE          NAME
+  ----------------------------------
+
+  -------         MODULE        ?C?CLDPTR
+  C:057AH         PUBLIC        ?C?CLDPTR
+  -------         ENDMOD        ?C?CLDPTR
+
+  -------         MODULE        ?C?CLDOPTR
+  C:0593H         PUBLIC        ?C?CLDOPTR
+  -------         ENDMOD        ?C?CLDOPTR
+
+  -------         MODULE        ?C?CSTPTR
+  C:05C0H         PUBLIC        ?C?CSTPTR
+  -------         ENDMOD        ?C?CSTPTR
+
+  -------         MODULE        ?C?CSTOPTR
+  C:05D2H         PUBLIC        ?C?CSTOPTR
+  -------         ENDMOD        ?C?CSTOPTR
+
+  -------         MODULE        ?C?ISTPTR
+  C:05F4H         PUBLIC        ?C?ISTPTR
+  -------         ENDMOD        ?C?ISTPTR
+
+*** WARNING L16: UNCALLED SEGMENT, IGNORED FOR OVERLAY PROCESS
+    SEGMENT: ?PR?_PCDWRITE?RC522
+
+*** WARNING L16: UNCALLED SEGMENT, IGNORED FOR OVERLAY PROCESS
+    SEGMENT: ?PR?PCDHALT?RC522
+
+*** WARNING L16: UNCALLED SEGMENT, IGNORED FOR OVERLAY PROCESS
+    SEGMENT: ?PR?_M500PCDCONFIGISOTYPE?RC522
+
+Program Size: data=19.1 xdata=116 code=2842
+LINK/LOCATE RUN COMPLETE.  3 WARNING(S),  0 ERROR(S)
